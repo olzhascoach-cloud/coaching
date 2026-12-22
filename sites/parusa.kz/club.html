@@ -246,8 +246,9 @@
   const placeClass = i => i === 0 ? 'gold' : i === 1 ? 'silver' : i === 2 ? 'bronze' : '';
 
   // Fetch data
-  fetch('https://cabinet.olzhas-coach.kz/api/public/club-team')
-    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+  fetch('https://cabinet.parusa.kz/api/public/club-team')
+    .then(r => r.ok ? r.text() : Promise.reject(r.status))
+    .then(t => JSON.parse(t.split('cabinet.olzhas-coach.kz').join('cabinet.parusa.kz')))
     .then(data => {
       // Stats
       const s = data.stats;
