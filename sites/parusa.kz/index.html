@@ -361,6 +361,14 @@
   .pk-card p.pk-desc { font-family:'DM Sans', sans-serif; font-size:14.5px; color:rgba(247,243,236,0.7); line-height:1.65; margin-bottom:6px; flex-grow:1; }
   .pk-card .pk-more { display:flex; align-items:center; gap:6px; font-family:'DM Sans', sans-serif; font-size:14px; font-weight:600; color:#c9a96e; margin-top:20px; }
   a.pk-card:hover .pk-more { gap:10px; }
+  a.pk-card.pk-photo { position:relative; overflow:hidden; isolation:isolate; min-height:480px; justify-content:flex-end; border-color:rgba(201,169,110,0.35); background:#0f1f33; }
+  a.pk-card.pk-photo::before { content:""; position:absolute; inset:0; z-index:-2; background:var(--bg) center/cover no-repeat; transition:transform 0.5s ease; }
+  a.pk-card.pk-photo::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg, rgba(10,22,40,0.05) 0%, rgba(10,22,40,0.25) 40%, rgba(10,22,40,0.88) 70%, #0a1628 100%); }
+  a.pk-card.pk-photo:hover { background:#0f1f33; }
+  a.pk-card.pk-photo:hover::before { transform:scale(1.05); }
+  a.pk-card.pk-photo .pk-label { position:absolute; top:24px; left:30px; margin:0; }
+  a.pk-card.pk-photo p.pk-desc { flex-grow:0; color:rgba(247,243,236,0.82); }
+  @media (max-width: 900px) { a.pk-card.pk-photo { min-height:420px; } }
 </style>
 
 <section class="pk-products" id="products">
@@ -369,40 +377,40 @@
     <h2>Откройте свой путь <em>в мир парусного спорта</em></h2>
     <p class="pk-sub">От первой прогулки под парусом до корпоративного тимбилдинга и полноценного обучения — шесть форматов под любую задачу.</p>
     <div class="pk-cards">
-      <a class="pk-card" href="/progulka.html">
+      <a class="pk-card pk-photo" href="/progulka.html" style="--bg:url('images/card-progulka.jpg')">
         <div class="pk-label">Впервые на яхте</div>
         <h3>Парусная прогулка</h3>
-        <p class="pk-desc">Парусная прогулка с Parusa Yacht Club — это не просто отдых. Это возможность замедлиться, почувствовать свободу, научиться чему-то новому и провести время так, чтобы захотелось вернуться снова.<br><br>Добро пожаловать на борт!</p>
+        <p class="pk-desc">2 часа под парусами с инструктором — отдохнуть, перезагрузиться и попробовать что-то новое.</p>
         <div class="pk-more">Подробнее →</div>
       </a>
-      <a class="pk-card" href="/fotosessiya.html">
+      <a class="pk-card pk-photo" href="/fotosessiya.html" style="--bg:url('images/card-foto.jpg')">
         <div class="pk-label">Фото и видео</div>
         <h3>Фотосессия на яхте</h3>
-        <p class="pk-desc">Фотосессия на борту парусной яхты — для пары, семьи, свадебной съёмки или рекламы бренда. Паруса, золотой час и закат над Капчагаем: кадры, которые невозможно получить на берегу.</p>
+        <p class="pk-desc">Паруса, золотой час и закат над Капчагаем — кадры, которые не получить на берегу.</p>
         <div class="pk-more">Подробнее →</div>
       </a>
-      <a class="pk-card" href="/timbilding.html">
+      <a class="pk-card pk-photo" href="/timbilding.html" style="--bg:url('images/card-timbilding.jpg')">
         <div class="pk-label">Компаниям</div>
         <h3>Тимбилдинг и командный коучинг</h3>
-        <p class="pk-desc">Тимбилдинг под парусами для руководителей и команд — это не просто корпоративный отдых. Это командный опыт, который помогает увидеть реальные сильные стороны сотрудников, улучшить взаимодействие и укрепить доверие внутри коллектива.</p>
+        <p class="pk-desc">Командный опыт на воде: доверие, роли и взаимодействие — на практике, под парусами.</p>
         <div class="pk-more">Подробнее →</div>
       </a>
-      <a class="pk-card" href="/courses.html">
+      <a class="pk-card pk-photo" href="/courses.html" style="--bg:url('images/card-courses.jpg')">
         <div class="pk-label">Курсы матроса / рулевого</div>
         <h3>Курсы и тренировки</h3>
-        <p class="pk-desc">Мечтаете научиться управлять парусной яхтой? Мы обучим вас с нуля.<br><br>Курс разработан для тех, кто никогда не был под парусом, но хочет уверенно чувствовать себя на воде. Также проводим обучение капитанов и тренировки перед регатами — для тех, кто уже готов идти дальше.</p>
+        <p class="pk-desc">Научим управлять парусной яхтой с нуля. Курсы матроса и капитана, тренировки перед регатами.</p>
         <div class="pk-more">Подробнее →</div>
       </a>
-      <a class="pk-card" href="/regata-club.html">
+      <a class="pk-card pk-photo" href="/regata-club.html" style="--bg:url('images/card-regata.jpg')">
         <div class="pk-label">Соревнования</div>
         <h3>Клубные регаты</h3>
-        <p class="pk-desc">Регулярные гонки на яхтах SB20 для тех, кто прошёл курс матроса. Азарт старта, работа в экипаже, судейство и клубный зачёт сезона. Стартовый взнос — от 25 000 ₸.</p>
+        <p class="pk-desc">Регулярные гонки на яхтах SB20 для выпускников курса матроса. Взнос — от 25 000 ₸.</p>
         <div class="pk-more">Подробнее →</div>
       </a>
-      <a class="pk-card" href="/membership/">
+      <a class="pk-card pk-photo" href="/membership/" style="--bg:url('images/card-club.jpg')">
         <div class="pk-label">Сезон 2027</div>
         <h3>Клубные карты</h3>
-        <p class="pk-desc">Карта члена Parusa Yacht Club на сезон: 12 выходов — 8 групповых выходов на яхте по 2 часа и 4 гостевых визита, которые можно подарить друзьям и близким.</p>
+        <p class="pk-desc">12 выходов на сезон: 8 групповых выходов по 2 часа и 4 гостевых визита для друзей.</p>
         <div class="pk-more">Подробнее →</div>
       </a>
     </div>
